@@ -1,0 +1,27 @@
+{% extends "todo/base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+<article class="detail">
+  <span class="badge">{{ task.category }}</span>
+  <h1>{{ task.title }}</h1>
+
+  <table>
+    <tr><th>Tavsif</th><td>{{ task.description|linebreaksbr|default:"—" }}</td></tr>
+    <tr><th>Muhimlik (1-5)</th><td>{{ task.priority }}</td></tr>
+    <tr><th>Muddat</th><td>{{ task.deadline|date:"d.m.Y"|default:"—" }}</td></tr>
+    <tr><th>Bajarildimi</th><td>{% if task.is_done %}Ha{% else %}Yo'q{% endif %}</td></tr>
+    <tr><th>Qo'shilgan vaqt</th><td>{{ task.created_at|date:"d.m.Y H:i" }}</td></tr>
+  </table>
+
+  <div class="actions">
+    <a href="{% url 'update' task.pk %}" class="btn">✏️ Tahrirlash</a>
+    <form method="post" action="{% url 'delete' task.pk %}" class="delete-form">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-red">🗑 O'chirish</button>
+    </form>
+    <a href="{% url 'index' %}" class="btn btn-gray">← Orqaga</a>
+  </div>
+</article>
+{% endblock %}

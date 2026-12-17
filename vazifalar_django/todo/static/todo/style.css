@@ -1,0 +1,255 @@
+/* Asosiy rang o'zgaruvchilari: butun sayt bo'ylab ishlatiladigan ranglar saqlanadi */
+:root {
+  --primary: #2563eb;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+}
+
+/* Tungi rejim: JavaScript <body> ga "dark" klassini qo'shadi */
+body.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+}
+
+/* Barcha elementlarning kengligi va ichki bo'shlig'ini (padding/border) to'g'ri hisoblash */
+* {
+  box-sizing: border-box;
+}
+
+/* Sahifaning asosiy tanasi: tashqi bo'shliqni olib tashlaydi, shrift va ranglarni beradi */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Barcha havolalar (linklar) rangi va tag chizig'ini olib tashlash */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* Yuqori panel (header): elementlarni yonma-yon va ikki chetga tekislab joylashtiradi */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: var(--primary);
+}
+
+/* Header ichidagi havolalar: oq rang va chapdan masofa beradi */
+.header a {
+  color: white;
+  margin-left: 15px;
+}
+
+/* Logotip matni: kattaroq va qalin shriftda ko'rsatadi */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Tungi rejim tugmasi: fon va ramkasini olib tashlab, kursor qo'l shaklida ko'rinishini ta'minlaydi */
+#theme-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Asosiy konteyner: sahifa kontentini markazga joylashtiradi va maksimal kengligini cheklaydi */
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Statistika va xabar qutilari: umumiy ichki bo'shliq, yumaloq burchak va pastki masofa */
+.stats,
+.message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Statistika bloki: karta fonida va chap tomonida ko'k chiziq bilan ajratib ko'rsatadi */
+.stats {
+  background: var(--card);
+  border-left: 5px solid var(--primary);
+}
+
+/* Xabar bloki: muvaffaqiyat yoki ogohlantirish xabarlari uchun och yashil fon va to'q yashil matn */
+.message {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Qidiruv va filtrlash formasi: elementlarni yonma-yon va oraliq (gap) bilan joylashtiradi */
+.filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Kiritish maydonlari (input, select, textarea): to'liq kenglik, ramka va mavzuga mos ranglar */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* Ko'p qatorli matn maydoni (textarea): standart balandligini belgilaydi */
+textarea {
+  height: 120px;
+}
+
+/* Kartalar to'ri (CSS Grid): ekran kengligiga qarab avtomatik ustunlarga bo'lib joylashtiradi */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Karta, batafsil ko'rinish va forma qutilari: umumiy fon, soya va yumaloq burchaklar */
+.card,
+.detail,
+.form {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Karta: hover (sichqoncha borganda) siljish animatsiyasi silliq ishlashi uchun */
+.card {
+  transition: transform 0.2s;
+}
+
+/* Karta ustiga sichqoncha borganda: 4 piksel yuqoriga ko'tariladi */
+.card:hover {
+  transform: translateY(-4px);
+}
+
+/* Faol karta: chap tomonida yashil rangli belgi chizig'ini chiqaradi */
+.card.active {
+  border-left: 5px solid #16a34a;
+}
+
+/* Karta ichidagi matnlar: vertikal oraliq va ikkinchi darajali (muted) rang */
+.card p {
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+/* Nishon (badge): kategoriya yoki holatni ko'rsatuvchi kichik yumaloq yorliq */
+.badge {
+  background: var(--primary);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Asosiy tugma: asosiy rangda, yumaloq burchakli va bosiladigan ko'rinishda */
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Tugma ustiga sichqoncha borganda: biroz xiralashib (shaffoflashib) reaksiya beradi */
+.btn:hover {
+  opacity: 0.85;
+}
+
+/* Kichik tugma: ixchamroq o'lcham va yuqoridan masofa */
+.btn-small {
+  padding: 6px 12px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Qizil tugma: o'chirish yoki bekor qilish kabi amallar uchun qizil fon */
+.btn-red {
+  background: #dc2626;
+}
+
+/* Kulrang tugma: ikkinchi darajali amallar uchun kulrang fon */
+.btn-gray {
+  background: #6b7280;
+}
+
+/* Jadval: kengligini to'liq qiladi va chegaralarini birlashtiradi */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+/* Jadval katakchalari (sarlavha va ma'lumot): chapga tekislash, ichki bo'shliq va pastki chiziq */
+th,
+td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Harakatlar bloki: tugmalarni yonma-yon va oraliq bilan joylashtiradi */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Forma ichidagi paragraflar: label va inputni ustma-ust (ustun shaklida) joylashtiradi */
+.form p {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* Forma ichidagi checkbox: to'liq kenglikka cho'zilmasdan, ixcham kvadrat ko'rinishda turadi */
+.form input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  align-self: flex-start;
+}
+
+/* Forma xatolari ro'yxati: xato matnlarini qizil rangda va chapdan surib ko'rsatadi */
+.errorlist {
+  color: #dc2626;
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* Pastki qism (footer): matnni markazga tekislaydi va ikkinchi darajali rang beradi */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+}
+
+/* Mobil ekranlar (600px gacha): header va filtr elementlarini ustma-ust joylashtiradi */
+@media (max-width: 600px) {
+  .header,
+  .filter {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

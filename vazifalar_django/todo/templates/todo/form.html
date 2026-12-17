@@ -1,0 +1,14 @@
+{% extends "todo/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+<form method="post" class="form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn">💾 Saqlash</button>
+  <a href="{% url 'index' %}" class="btn btn-gray">Bekor qilish</a>
+</form>
+{% endblock %}

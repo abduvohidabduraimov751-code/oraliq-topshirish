@@ -1,0 +1,44 @@
+{# Django teg: 'static' papkasidagi fayllardan (CSS, JS, rasmlar) foydalanish imkonini yoqadi #}
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{% endblock %} | Vazifalar ro'yxati</title>
+  <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+  <!-- Saytning yuqori qismi (shapka / sarlavha paneli) -->
+  <header class="header">
+    <!-- Bosh sahifaga olib o'tuvchi logotip (havola). Django 'index' nomli URL manzilini topib beradi -->
+    <a href="{% url 'index' %}" class="logo">📝 Vazifalar ro'yxati</a>
+    
+    <!-- Sayt bo'ylab harakatlanish uchun menyu (navigatsiya) qismi -->
+    <nav>
+      <!-- Bosh sahifaga o'tish havolasi -->
+      <a href="{% url 'index' %}">Bosh sahifa</a>
+      <a href="{% url 'create' %}">+ Qo'shish</a>
+      <a href="/admin/">Admin</a>
+      <button id="theme-btn" type="button" title="Tungi rejim">🌙</button>
+    </nav>
+  </header>
+
+  <!-- Sahifaning asosiy mazmuni (kontenti) joylashadigan qism -->
+  <main class="container">
+    {# Django shablon sikli: agar foydalanuvchiga ko'rsatiladigan xabarlar (masalan, "Saqlandi") bo'lsa, ularni birma-bir chiqaradi #}
+    {% for message in messages %}
+      <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    {# Boshqa HTML fayllarning asosiy kodlari aynan shu yerga qo'yiladi (merosxo'rlik / inheritance) #}
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Saytning eng pastki qismi (mualliflik huquqi va hokazo) -->
+  <footer class="footer">© 2026 · Abduraimov Abduvohid Abdumutal o‘g‘li</footer>
+  
+  <!-- Tashqi JavaScript faylini ulaydi (interaktiv funksiyalar, masalan tungi rejim uchun) -->
+  <script src="{% static 'todo/script.js' %}"></script>
+</body>
+</html>
